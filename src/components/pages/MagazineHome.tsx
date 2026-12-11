@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useStore } from '@/lib/store'
+import { useT } from '@/lib/i18n'
 import { ArticleCard } from '@/components/article/ArticleCard'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -10,6 +11,7 @@ import { cn } from '@/lib/utils'
 import { formatPersianNumber, timeAgo } from '@/lib/utils'
 
 export function MagazineHome() {
+  const t = useT()
   const { navigate } = useStore()
   const [featured, setFeatured] = useState<any[]>([])
   const [latest, setLatest] = useState<any[]>([])
@@ -66,9 +68,9 @@ export function MagazineHome() {
       {/* Breadcrumb */}
       <div className="container mx-auto px-4 pt-4">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <button onClick={() => navigate('home')} className="hover:text-primary">راهکار جوان</button>
+          <button onClick={() => navigate('home')} className="hover:text-primary">{t('nav.home')}</button>
           <ChevronLeft className="h-4 w-4" />
-          <span className="text-foreground">مجله</span>
+          <span className="text-foreground">{t('magazine.breadcrumb')}</span>
         </div>
       </div>
 
@@ -80,7 +82,7 @@ export function MagazineHome() {
               <ArticleCard article={heroArticle} variant="featured" />
             </div>
             <div className="flex flex-col gap-3">
-              <h3 className="text-sm font-bold text-foreground">اخبار ویژه</h3>
+              <h3 className="text-sm font-bold text-foreground">{t('magazine.featured')}</h3>
               {sideFeatured.map((a) => (
                 <ArticleCard key={a.id} article={a} variant="horizontal" />
               ))}
@@ -92,7 +94,7 @@ export function MagazineHome() {
       {/* Category filter */}
       <section className="container mx-auto px-4 mt-8">
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2">
-          <CatButton label="همه" active={activeCat === 'all'} onClick={() => setActiveCat('all')} />
+          <CatButton label={t('magazine.all')} active={activeCat === 'all'} onClick={() => setActiveCat('all')} />
           {categories
             .filter((c) => c.type === 'ARTICLE' || c.type === 'BOTH')
             .map((cat) => (
@@ -115,7 +117,7 @@ export function MagazineHome() {
           </div>
         ) : catArticles.length === 0 ? (
           <div className="text-center py-16 text-muted-foreground">
-            مطلبی در این دسته‌بندی یافت نشد
+            {t('magazine.noArticles')}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -131,7 +133,7 @@ export function MagazineHome() {
         <section className="container mx-auto px-4 my-10">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
-              <SectionTitle icon={<TrendingUp className="h-5 w-5 text-orange-500" />} title="پربازدیدترین مطالب" />
+              <SectionTitle icon={<TrendingUp className="h-5 w-5 text-orange-500" />} title={t('magazine.popular')} />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                 {popular.slice(0, 4).map((a) => (
                   <ArticleCard key={a.id} article={a} />
@@ -139,7 +141,7 @@ export function MagazineHome() {
               </div>
             </div>
             <div className="bg-card border border-border rounded-xl p-4">
-              <SectionTitle icon={<Clock className="h-5 w-5 text-primary" />} title="آخرین مطالب" />
+              <SectionTitle icon={<Clock className="h-5 w-5 text-primary" />} title={t('magazine.latest')} />
               <div className="space-y-2 mt-4">
                 {latest.slice(0, 6).map((a) => (
                   <ArticleCard key={a.id} article={a} variant="horizontal" />

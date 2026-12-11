@@ -224,3 +224,71 @@ html {
 .article-content blockquote {
   @apply border-r-4 border-primary pr-4 py-2 my-4 italic text-muted-foreground;
 }
+
+/* ============================================================
+ *  Google Translate widget styling
+ *  — hide Google's banner, tooltip, balloon, highlight and the
+ *    "powered by Google" footer so the page looks clean.
+ *  — force body to the top of the viewport (Google pushes the body
+ *    down to make room for its banner when autoDisplay fires).
+ * ============================================================ */
+
+/* The top banner that Google injects above the page */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+/* The hidden iframe Google injects at the top of the page */
+iframe.skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* The mini dropdown we initialised in a hidden div */
+#google_translate_element {
+  display: none !important;
+}
+
+/* The hover tooltip ("Translate to: ...") balloon */
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+}
+
+/* The right-click balloon */
+.goog-te-balloon-frame {
+  display: none !important;
+}
+
+/* The yellow highlight Google paints on hovered text */
+.goog-text-highlight {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* The "powered by Google" line in the widget dropdown */
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+.goog-te-gadget {
+  font-size: 0 !important;
+}
+
+/* Keep the page anchored to the top — Google Translate adds a top
+   margin to <body> when its banner is present, but we hid the banner
+   so we must remove the margin too. */
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+/* When Google wraps translated text in <font>, it inherits our text
+   color; make sure links and headings inside still look right. */
+font.goog-text-nightly,
+.goog-text-nightly {
+  color: inherit !important;
+  background: transparent !important;
+}

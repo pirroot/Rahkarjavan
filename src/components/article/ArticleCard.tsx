@@ -13,9 +13,11 @@ interface ArticleCardProps {
 }
 
 export function ArticleCard({ article, variant = 'default', className }: ArticleCardProps) {
-  const { navigate, lang } = useStore()
-  // Show the English title when the UI is in English and a translation exists.
-  const displayTitle = lang === 'en' && article.titleEn ? article.titleEn : article.title
+  const { navigate } = useStore()
+  // Title is always Persian here; the Google Translate widget (loaded in the
+  // root layout) translates the whole page to English when the visitor
+  // switches language, so we never need per-article English fields.
+  const displayTitle = article.title
 
   if (variant === 'horizontal') {
     return (

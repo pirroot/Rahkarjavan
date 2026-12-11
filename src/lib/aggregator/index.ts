@@ -244,6 +244,10 @@ export async function runSource(
         if (result.ok) {
           created++
           if (result.published) published++
+          // NOTE: English translation is now handled entirely by the
+          // Google Translate widget in the browser (no AI on the server).
+          // The site has the <html lang/dir> attribute set based on the
+          // `googtrans` cookie so the widget knows the source language.
         } else if (result.error?.startsWith('duplicate')) {
           skipped++
         } else {

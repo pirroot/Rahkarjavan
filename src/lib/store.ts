@@ -3,8 +3,9 @@
 import { create } from 'zustand'
 
 export type PageKey =
-  | 'home' // رسانه تصویری (صفحه اصلی)
-  | 'magazine' // مجله خبری
+  | 'home' // صفحه اصلی (قابل تنظیم: ویدیو یا مجله)
+  | 'videos' // رسانه تصویری (همیشه ویدیوها)
+  | 'magazine' // مجله خبری (همیشه اخبار)
   | 'category' // صفحه دسته‌بندی
   | 'article' // جزئیات خبر
   | 'video' // جزئیات ویدیو
@@ -113,6 +114,7 @@ export const useStore = create<AppState>((set, get) => ({
 
 function buildHash(page: PageKey, params: Record<string, string>): string {
   if (page === 'home') return ''
+  if (page === 'videos') return '/videos'
   if (page === 'magazine') return '/magazine'
   if (page === 'about') return '/about'
   if (page === 'contact') return '/contact'
@@ -145,6 +147,7 @@ export function parseHash(hash: string): { page: PageKey; params: Record<string,
   const parts = path.split('/').filter(Boolean)
 
   if (parts.length === 0) return { page: 'home', params: {} }
+  if (parts[0] === 'videos') return { page: 'videos', params: {} }
   if (parts[0] === 'magazine') return { page: 'magazine', params: {} }
   if (parts[0] === 'about') return { page: 'about', params: {} }
   if (parts[0] === 'contact') return { page: 'contact', params: {} }

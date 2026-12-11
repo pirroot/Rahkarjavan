@@ -21,16 +21,17 @@ import {
   Settings,
   Newspaper,
   Home,
+  Video,
   Phone,
   Info,
   X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher'
+import { LangSwitch } from '@/components/layout/LangSwitch'
 import { useT } from '@/lib/i18n'
 
 export function Header() {
-  const { navigate, page, params, hamburgerOpen, setHamburgerOpen, searchOpen, setSearchOpen, user, lang } = useStore()
+  const { navigate, page, params, hamburgerOpen, setHamburgerOpen, searchOpen, setSearchOpen, user } = useStore()
   const { logout } = useAuth()
   const settings = useSettings()
   const t = useT()
@@ -58,14 +59,17 @@ export function Header() {
 
   const siteName = settings.site_name || 'راهکار جوان'
   const logoUrl = settings.logo_url || ''
-  // English site name (from settings) when the UI is in English
-  const siteNameDisplay = lang === 'en' && settings.site_name_en ? settings.site_name_en : siteName
-  const slogan = lang === 'en' && settings.site_name_en ? t('slogan') : t('slogan')
+  // Brand name + slogan are shown in Persian; the Google Translate widget
+  // translates the whole page (including this text) when the visitor picks
+  // English. Brand name carries translate="no" so the brand identity stays
+  // intact — only the slogan gets translated.
+  const siteNameDisplay = siteName
+  const slogan = t('slogan')
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16 gap-4">
+        <div className="flex items-center justify-between h-20 gap-4">
           {/* Hamburger Menu */}
           <div className="flex items-center gap-2">
             <Sheet open={hamburgerOpen} onOpenChange={setHamburgerOpen}>
@@ -82,6 +86,7 @@ export function Header() {
                 </SheetHeader>
                 <div className="flex flex-col p-4 gap-1">
                   <MenuLink icon={<Home className="h-4 w-4" />} label={t('nav.home')} onClick={() => navigate('home')} active={page === 'home'} />
+                  <MenuLink icon={<Video className="h-4 w-4" />} label={t('nav.videos')} onClick={() => navigate('videos')} active={page === 'videos'} />
                   <MenuLink icon={<Newspaper className="h-4 w-4" />} label={t('nav.magazine')} onClick={() => navigate('magazine')} active={page === 'magazine'} />
                   <MenuLink icon={<Info className="h-4 w-4" />} label={t('nav.about')} onClick={() => navigate('about')} active={page === 'about'} />
                   <MenuLink icon={<Phone className="h-4 w-4" />} label={t('nav.contact')} onClick={() => navigate('contact')} active={page === 'contact'} />
@@ -103,26 +108,35 @@ export function Header() {
               </SheetContent>
             </Sheet>
 
-            {/* Logo + Slogan */}
+            {/* Logo + Slogan — larger and more prominent so visitors
+                immediately recognise this as a news site.
+                translate="no" on the brand container tells Google Translate
+                to leave the brand name + logo untranslated (brand identity
+                stays intact). The slogan sits outside translate="no" so
+                it DOES get translated for English visitors. */}
             <button
               onClick={() => navigate('home')}
-              className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+              className="flex items-center gap-3 hover:opacity-90 transition-opacity"
             >
-              {logoUrl ? (
-                <img
-                  src={logoUrl}
-                  alt={siteName}
-                  className="h-10 w-auto max-w-[160px] object-contain"
-                />
-              ) : (
-                <div className="w-10 h-10 rounded-lg brand-gradient flex items-center justify-center text-primary-foreground font-bold text-lg shrink-0">
-                  ر
-                </div>
-              )}
-              <div className="hidden sm:flex flex-col items-start leading-tight">
-                <span className="text-base font-bold text-foreground">{siteNameDisplay}</span>
-                <span className="text-[10px] text-muted-foreground">{slogan}</span>
-              </div>
+              <span translate="no">
+                {logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt={siteName}
+                    className="h-14 w-auto max-w-[200px] object-contain"
+                  />
+                ) : (
+                  <div className="w-14 h-14 rounded-xl brand-gradient flex items-center justify-center text-primary-foreground font-bold text-2xl shrink-0 shadow-lg shadow-primary/20">
+                    ر
+                  </div>
+                )}
+                <span className="hidden sm:flex flex-col items-start leading-tight gap-0.5">
+                  <span className="text-lg font-extrabold text-foreground tracking-tight">{siteNameDisplay}</span>
+                </span>
+              </span>
+              <span className="hidden sm:flex text-xs text-muted-foreground font-medium leading-tight">
+                {slogan}
+              </span>
             </button>
           </div>
 
@@ -144,8 +158,10 @@ export function Header() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
-            {/* Language toggle (fa ⇄ en) */}
-            <LanguageSwitcher />
+            {/* Language toggle (fa ⇄ en) — drives the Google Translate widget
+                via the `googtrans` cookie; the whole page is then reloaded so
+                the widget translates everything to English (and back). */}
+            <LangSwitch />
             <Button
               variant="ghost"
               size="icon"
@@ -205,6 +221,11 @@ export function Header() {
               label={t('nav.home')}
               active={page === 'home'}
               onClick={() => navigate('home')}
+            />
+            <SectionLink
+              label={t('nav.videos')}
+              active={page === 'videos'}
+              onClick={() => navigate('videos')}
             />
             <SectionLink
               label={t('nav.magazine')}
@@ -300,16 +321,16 @@ function MenuLink({
 }
 
 function BreakingNewsTicker() {
-  const { navigate, lang } = useStore()
+  const { navigate } = useStore()
   const t = useT()
-  const [items, setItems] = useState<{ id: string; title: string; titleEn?: string | null; slug: string }[]>([])
+  const [items, setItems] = useState<{ id: string; title: string; slug: string }[]>([])
 
   useEffect(() => {
     fetch('/api/articles?sort=latest&limit=8')
       .then((r) => r.json())
       .then((d) => {
         if (d.articles) {
-          setItems(d.articles.map((a: any) => ({ id: a.id, title: a.title, titleEn: a.titleEn, slug: a.slug })))
+          setItems(d.articles.map((a: any) => ({ id: a.id, title: a.title, slug: a.slug })))
         }
       })
       .catch(() => {})
@@ -331,7 +352,7 @@ function BreakingNewsTicker() {
                 className="text-primary-foreground/90 cursor-pointer hover:text-primary-foreground"
                 onClick={() => navigate('article', { slug: item.slug })}
               >
-                {lang === 'en' && item.titleEn ? item.titleEn : item.title}
+                {item.title}
               </span>
             ))}
           </div>

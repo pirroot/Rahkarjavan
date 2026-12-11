@@ -11,8 +11,9 @@ type Dict = Record<string, { fa: string; en: string }>
 
 const DICT: Dict = {
   // Header / nav
-  'nav.home': { fa: 'رسانه تصویری', en: 'Visual Media' },
-  'nav.magazine': { fa: 'مجله خبری', en: 'News Magazine' },
+  'nav.home': { fa: 'خانه', en: 'Home' },
+  'nav.videos': { fa: 'رسانه تصویری', en: 'Videos' },
+  'nav.magazine': { fa: 'مجله خبری', en: 'News' },
   'nav.about': { fa: 'درباره ما', en: 'About' },
   'nav.contact': { fa: 'تماس با ما', en: 'Contact' },
   'nav.profile': { fa: 'پنل کاربری', en: 'My Account' },
@@ -22,7 +23,7 @@ const DICT: Dict = {
   'nav.menu': { fa: 'منوی راهکار جوان', en: 'Rahkar Javan Menu' },
   'search.placeholder': { fa: 'جستجوی خبر...', en: 'Search news...' },
   'ticker.label': { fa: 'آخرین خبرها', en: 'Latest News' },
-  'slogan': { fa: 'رسانه تصویری - محله خبری', en: 'Visual Media — Neighborhood News' },
+  'slogan': { fa: 'رسانه‌ی مستقل جوانان ایران', en: 'The Independent Voice of Iranian Youth' },
 
   // Homepage sections
   'home.latest': { fa: 'آخرین اخبار', en: 'Latest News' },
@@ -68,19 +69,32 @@ const DICT: Dict = {
   'article.backToMagazine': { fa: 'بازگشت به مجله', en: 'Back to Magazine' },
   'video.notFound': { fa: 'ویدیو یافت نشد', en: 'Video not found' },
 
+  // Magazine page
+  'magazine.breadcrumb': { fa: 'مجله', en: 'Magazine' },
+  'magazine.featured': { fa: 'اخبار ویژه', en: 'Featured News' },
+  'magazine.all': { fa: 'همه', en: 'All' },
+  'magazine.noArticles': { fa: 'مطلبی در این دسته‌بندی یافت نشد', en: 'No articles found in this category' },
+  'magazine.popular': { fa: 'پربازدیدترین مطالب', en: 'Most Popular' },
+  'magazine.latest': { fa: 'آخرین مطالب', en: 'Latest Articles' },
+
   // Language switcher
   'lang.fa': { fa: 'فارسی', en: 'Persian' },
   'lang.en': { fa: 'انگلیسی', en: 'English' },
   'lang.switch': { fa: 'تغییر زبان', en: 'Switch language' },
 }
 
-/** Returns a `t(key)` function that resolves the current language from the store. */
+/** Returns a `t(key)` function that resolves the current language.
+ *
+ * NOTE on bilingual UI: the site now uses the Google Translate widget for the
+ * whole-page translation. UI strings here are always emitted in Persian
+ * (fa) and the widget translates them in the browser. We keep the `en`
+ * entries in the dictionary for reference / future use, but the live site no
+ * longer drives UI language from the store's `lang` field. */
 export function useT() {
-  const lang = useStore((s) => s.lang)
   return (key: string): string => {
     const entry = DICT[key]
     if (!entry) return key
-    return entry[lang] ?? entry.fa ?? key
+    return entry.fa ?? key
   }
 }
 

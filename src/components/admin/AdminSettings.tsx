@@ -97,9 +97,16 @@ export function AdminSettings() {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="text-xs text-muted-foreground leading-6">
-            انتخاب کنید صفحه‌ی اول سایت (رسانه تصویری) چه نوع محتوایی نمایش دهد. با تغییر این
-            گزینه و ذخیره، صفحه‌ی اصلی بلافاصله تغییر می‌کند. گزینه «ترکیبی» یک چیدمان حرفه‌ای
-            با هم‌زیستی اخبار و ویدیوها می‌سازد.
+            انتخاب کنید صفحه‌ی اول سایت (آدرس <code className="text-primary">/</code>) چه نوع
+            محتوایی نمایش دهد. با تغییر این گزینه و ذخیره، صفحه‌ی اصلی بلافاصله تغییر می‌کند.
+            گزینه «ترکیبی» یک چیدمان حرفه‌ای با هم‌زیستی اخبار و ویدیوها می‌سازد.
+          </p>
+          <p className="text-xs text-amber-600 dark:text-amber-400 leading-6 bg-amber-50 dark:bg-amber-950/30 rounded p-2">
+            توجه: این تنظیم فقط صفحه‌ی اصلی را کنترل می‌کند. دو صفحه‌ی جداگانه همیشه در
+            دسترس‌اند: «رسانه تصویری» (ویدیوها) در آدرس <code className="text-primary">/#/videos</code>
+            و «مجله خبری» (اخبار) در آدرس <code className="text-primary">/#/magazine</code>.
+            یعنی حتی اگر صفحه‌ی اصلی روی «خبر» تنظیم شده باشد، باز هم کاربر می‌تواند ویدیوها را
+            از منوی بالا ببیند.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button
