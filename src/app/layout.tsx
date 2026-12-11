@@ -1,13 +1,13 @@
+import { GoogleTranslate } from "@/components/layout/GoogleTranslate";
+import { GoogleTranslatePatch } from "@/components/layout/GoogleTranslatePatch";
+import { Providers } from "@/components/Providers";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { buildGlobalMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Providers } from "@/components/Providers";
-import { buildGlobalMetadata } from "@/lib/seo";
-import { GoogleTranslate } from "@/components/layout/GoogleTranslate";
-import { GoogleTranslatePatch } from "@/components/layout/GoogleTranslatePatch";
 
 // Use the Vazirmatn font self-hosted under /public/fonts so the build does
 // NOT depend on a network fetch to Google Fonts at build time (which was
@@ -52,11 +52,13 @@ export default async function RootLayout({
   const cookieStore = await cookies();
   const googtrans = cookieStore.get("googtrans")?.value;
   const isEn = googtrans === "/fa/en";
-  const lang = isEn ? "en" : "fa";
-  const dir = isEn ? "ltr" : "rtl";
 
   return (
-    <html lang={lang} dir={dir} suppressHydrationWarning>
+    <html
+      lang={isEn ? "en" : "fa"}
+      dir={isEn ? "ltr" : "rtl"}
+      suppressHydrationWarning
+    >
       <body
         className={`${vazirmatn.variable} antialiased bg-background text-foreground font-vazirmatn`}
       >
@@ -64,9 +66,7 @@ export default async function RootLayout({
             insertBefore so the <font> wrappers Google injects don't break
             React's reconciler. Must run before any content mounts. */}
         <GoogleTranslatePatch />
-        <Providers>
-          {children}
-        </Providers>
+        <Providers>{children}</Providers>
         {/* Free Google Translate widget — translates the whole page in the
             browser. Hidden visually via CSS; the LangSwitch button drives
             the `googtrans` cookie that this widget reads on load. */}

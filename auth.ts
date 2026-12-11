@@ -1,5 +1,5 @@
 // Auth.js v5 (NextAuth) configuration
-// پایگاه خبری راهکار جوان
+
 //
 // Supported providers (env-based):
 //   - Credentials (email/password) — always enabled

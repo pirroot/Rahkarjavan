@@ -1,12 +1,3 @@
-// Prisma schema for Rahkar Javan News Agency
-// پایگاه خبری راهکار جوان
-//
-// This schema works with BOTH SQLite (dev) and PostgreSQL (production).
-// To switch to PostgreSQL:
-//   1. Set DATABASE_URL=postgresql://user:pass@host:5432/dbname
-//   2. Change provider below to "postgresql"
-//   3. Run: bun run db:migrate prod
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -254,15 +245,10 @@ model RateLimit {
   @@unique([key])
   @@index([expiresAt])
 }
-
-// ============================================================
-// News Aggregator (rule-based, no AI)
-// ============================================================
-
 // A configured news source to crawl automatically.
 model NewsSource {
   id              String   @id @default(cuid())
-  name            String                       // human-friendly name, e.g. "خبرگزاری ایسنا"
+  name            String
   isActive        Boolean  @default(true)
   // Discovery configuration (priority: rss -> listing -> sitemap)
   rssUrl          String?                      // RSS/Atom feed URL

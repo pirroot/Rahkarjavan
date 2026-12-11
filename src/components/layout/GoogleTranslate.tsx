@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 /**
  * GoogleTranslate — loads the free Google Translate website widget via
@@ -25,13 +25,13 @@
  * button writes / clears that cookie and reloads the page.
  */
 
-import { useEffect, useState } from 'react'
-import Script from 'next/script'
+import Script from "next/script";
+import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
-    googleTranslateElementInit?: () => void
-    google?: any
+    googleTranslateElementInit?: () => void;
+    google?: any;
   }
 }
 
@@ -39,24 +39,24 @@ declare global {
  *  The admin panel is intentionally left untranslated (its UI strings are
  *  Persian-only), so we skip loading the Google Translate widget there. */
 function isAdminRoute(): boolean {
-  if (typeof window === 'undefined') return false
-  const h = window.location.hash.replace(/^#/, '')
-  return h.startsWith('/admin') || h === 'admin'
+  if (typeof window === "undefined") return false;
+  const h = window.location.hash.replace(/^#/, "");
+  return h.startsWith("/admin") || h === "admin";
 }
 
 export function GoogleTranslate() {
-  const [enabled, setEnabled] = useState(false)
+  const [enabled, setEnabled] = useState(false);
 
   // Only enable the widget on public pages. We re-check on every hashchange
   // so navigating into /#/admin disables it and leaving re-enables it.
   useEffect(() => {
-    const update = () => setEnabled(!isAdminRoute())
-    update()
-    window.addEventListener('hashchange', update)
-    return () => window.removeEventListener('hashchange', update)
-  }, [])
+    const update = () => setEnabled(!isAdminRoute());
+    update();
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, []);
 
-  if (!enabled) return null
+  if (!enabled) return null;
 
   return (
     <>
@@ -66,7 +66,15 @@ export function GoogleTranslate() {
           never takes up layout space. */}
       <div
         id="google_translate_element"
-        style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden', visibility: 'hidden', left: -9999, top: -9999 }}
+        style={{
+          position: "absolute",
+          width: 0,
+          height: 0,
+          overflow: "hidden",
+          visibility: "hidden",
+          left: -9999,
+          top: -9999,
+        }}
         aria-hidden="true"
       />
 
@@ -79,16 +87,16 @@ export function GoogleTranslate() {
           // callback is invoked before our function is defined. We define
           // it here as a safety net — if it already ran, this is a no-op.
           if (!window.googleTranslateElementInit) {
-            window.googleTranslateElementInit = initGoogleTranslate
+            window.googleTranslateElementInit = initGoogleTranslate;
           }
           // If google.translate is already present, init immediately.
           if (window.google?.translate?.TranslateElement) {
-            initGoogleTranslate()
+            initGoogleTranslate();
           }
         }}
       />
 
-      <script
+      {/* <script
         // Define the init callback as an inline script so it's available
         // BEFORE the external translate.js loads and calls it.
         dangerouslySetInnerHTML={{
@@ -104,23 +112,23 @@ export function GoogleTranslate() {
             }
           `,
         }}
-      />
+      /> */}
     </>
-  )
+  );
 }
 
 /** Standalone init helper (also used by the inline script). */
 function initGoogleTranslate() {
-  if (typeof window === 'undefined') return
-  if (!window.google?.translate?.TranslateElement) return
-  if (window.google.translate._rjInit) return // already inited
-  window.google.translate._rjInit = true
+  if (typeof window === "undefined") return;
+  if (!window.google?.translate?.TranslateElement) return;
+  if (window.google.translate._rjInit) return; // already inited
+  window.google.translate._rjInit = true;
   new window.google.translate.TranslateElement(
     {
-      pageLanguage: 'fa',
-      includedLanguages: 'en',
+      pageLanguage: "fa",
+      includedLanguages: "en",
       autoDisplay: false,
     },
-    'google_translate_element',
-  )
+    "google_translate_element",
+  );
 }

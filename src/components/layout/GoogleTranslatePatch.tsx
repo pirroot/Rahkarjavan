@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 /**
  * GoogleTranslatePatch — a tiny client-only safety patch that wraps
@@ -20,32 +20,32 @@
  * This component renders nothing; it only installs the patch on mount.
  */
 
-import { useEffect } from 'react'
+import { useEffect } from "react";
 
 export function GoogleTranslatePatch() {
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === "undefined") return;
     // Only install once, even in Strict Mode double-mount.
-    if ((window as any).__rjGtPatchInstalled) return
-    ;(window as any).__rjGtPatchInstalled = true
+    if ((window as any).__rjGtPatchInstalled) return;
+    (window as any).__rjGtPatchInstalled = true;
 
-    const proto = Node.prototype
-    const origRemoveChild = proto.removeChild
-    const origInsertBefore = proto.insertBefore
+    const proto = Node.prototype;
+    const origRemoveChild = proto.removeChild;
+    const origInsertBefore = proto.insertBefore;
 
     // Wrap removeChild: if `parent.removeChild(child)` would throw, find the
     // actual parent of `child` and remove from there.
     proto.removeChild = function <T extends Node>(child: T): T {
       try {
-        return origRemoveChild.call(this, child) as T
+        return origRemoveChild.call(this, child) as T;
       } catch {
         if (child && (child as any).parentNode) {
-          return (child as any).parentNode.removeChild(child) as T
+          return (child as any).parentNode.removeChild(child) as T;
         }
         // No parent — return the child so React keeps its bookkeeping sane.
-        return child
+        return child;
       }
-    } as typeof proto.removeChild
+    } as typeof proto.removeChild;
 
     // Wrap insertBefore: if `parent.insertBefore(new, ref)` fails because
     // `ref` isn't a child of `parent`, find the real parent of `ref` and
@@ -55,16 +55,19 @@ export function GoogleTranslatePatch() {
       refChild: Node | null,
     ): T {
       try {
-        return origInsertBefore.call(this, newChild, refChild) as T
+        return origInsertBefore.call(this, newChild, refChild) as T;
       } catch {
         if (refChild && (refChild as any).parentNode) {
-          return (refChild as any).parentNode.insertBefore(newChild, refChild) as T
+          return (refChild as any).parentNode.insertBefore(
+            newChild,
+            refChild,
+          ) as T;
         }
         // No reference — fall back to appendChild on the original parent.
-        return origInsertBefore.call(this, newChild, null) as T
+        return origInsertBefore.call(this, newChild, null) as T;
       }
-    } as typeof proto.insertBefore
-  }, [])
+    } as typeof proto.insertBefore;
+  }, []);
 
-  return null
+  return null;
 }

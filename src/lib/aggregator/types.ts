@@ -1,9 +1,9 @@
 // News Aggregator - shared types and global settings
-// پایگاه خبری راهکار جوان — rule-based, no AI
 
 import { db } from '@/lib/db'
 import { createHash } from 'crypto'
 import slugify from 'slugify'
+import { no } from 'zod/v4/locales'
 
 // ---------- Global settings ----------
 

@@ -1,5 +1,5 @@
 // Next.js middleware
-// پایگاه خبری راهکار جوان
+
 // - Adds security headers to all responses
 // - Blocks admin/profile routes for unauthenticated users (handled in SPA)
 // - Rate-limits API routes (basic global limit)
