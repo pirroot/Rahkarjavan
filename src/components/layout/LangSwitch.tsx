@@ -61,12 +61,21 @@ export function LangSwitch({ className }: { className?: string }) {
   }, [])
 
   const switchToEnglish = () => {
+    // Tell the TranslationOverlay to show itself after the reload, so the
+    // visitor sees immediate feedback while Google Translate runs.
+    try {
+      window.sessionStorage.setItem('rj_translating', 'en')
+    } catch {}
     setGoogtrans('/fa/en')
     // Reload so the widget reads the cookie on load and translates the page.
     window.location.reload()
   }
 
   const switchToPersian = () => {
+    // Show a brief "switching back" overlay while the Persian page reloads.
+    try {
+      window.sessionStorage.setItem('rj_translating', 'fa')
+    } catch {}
     clearGoogtrans()
     window.location.reload()
   }

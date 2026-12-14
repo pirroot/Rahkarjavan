@@ -17,6 +17,7 @@ import { AuthPage } from '@/components/pages/AuthPage'
 import { UserPanelPage } from '@/components/pages/UserPanelPage'
 import { AdminPanelPage } from '@/components/pages/AdminPanelPage'
 import { LegalPage } from '@/components/pages/LegalPage'
+import { TranslationOverlay } from '@/components/layout/TranslationOverlay'
 
 export default function Home() {
   const { page, params, navigate, theme, setTheme, setLang } = useStore()
@@ -95,6 +96,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      {/* Loading overlay shown after the visitor clicks the language toggle,
+          so they get feedback while Google Translate runs (1–4s). */}
+      <TranslationOverlay />
       <Header />
       <main className="flex-1">
         {/* صفحه‌ی اصلی (/) = قابل تنظیم از ادمین.
