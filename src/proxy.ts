@@ -4,29 +4,32 @@
 // - Blocks admin/profile routes for unauthenticated users (handled in SPA)
 // - Rate-limits API routes (basic global limit)
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from "next/server";
 
-export function middleware(req: NextRequest) {
-  const res = NextResponse.next()
+export function proxy(req: NextRequest) {
+  const res = NextResponse.next();
 
   // Security headers
-  res.headers.set('X-Frame-Options', 'SAMEORIGIN')
-  res.headers.set('X-Content-Type-Options', 'nosniff')
-  res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin')
-  res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  res.headers.set("X-Frame-Options", "SAMEORIGIN");
+  res.headers.set("X-Content-Type-Options", "nosniff");
+  res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   res.headers.set(
-    'Strict-Transport-Security',
-    'max-age=31536000; includeSubDomains; preload'
-  )
+    "Permissions-Policy",
+    "camera=(), microphone=(), geolocation=()",
+  );
+  res.headers.set(
+    "Strict-Transport-Security",
+    "max-age=31536000; includeSubDomains; preload",
+  );
 
   // CSP (relaxed for SPA with inline styles/scripts and external images).
   // Note: Google Translate widget needs access to translate.google.com (the
   // loader script + its iframe) and translate.googleusercontent.com (the
   // iframe content). Without these, the widget silently fails in production
   // (the loading overlay shows but translation never happens).
-  if (process.env.NODE_ENV === 'production') {
+  if (process.env.NODE_ENV === "production") {
     res.headers.set(
-      'Content-Security-Policy',
+      "Content-Security-Policy",
       [
         "default-src 'self'",
         // Google Translate loader + inline scripts (the widget calls back
@@ -43,16 +46,16 @@ export function middleware(req: NextRequest) {
         "frame-ancestors 'self'",
         "base-uri 'self'",
         "form-action 'self'",
-      ].join('; ')
-    )
+      ].join("; "),
+    );
   }
 
-  return res
+  return res;
 }
 
 export const config = {
   // Apply to all routes except static files
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|logo.svg).*)',
+    "/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|logo.svg).*)",
   ],
-}
+};
