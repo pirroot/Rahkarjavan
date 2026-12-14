@@ -103,6 +103,8 @@
     "@types/sanitize-html": "^2.16.2",
     "eslint": "^9",
     "eslint-config-next": "^16.1.1",
+    "node-addon-api": "^8.9.2",
+    "node-gyp": "^13.2.0",
     "tailwindcss": "^4",
     "tw-animate-css": "^1.3.5",
     "typescript": "^5"

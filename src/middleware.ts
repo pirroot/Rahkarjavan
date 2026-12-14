@@ -19,18 +19,27 @@ export function middleware(req: NextRequest) {
     'max-age=31536000; includeSubDomains; preload'
   )
 
-  // CSP (relaxed for SPA with inline styles/scripts and external images)
+  // CSP (relaxed for SPA with inline styles/scripts and external images).
+  // Note: Google Translate widget needs access to translate.google.com (the
+  // loader script + its iframe) and translate.googleusercontent.com (the
+  // iframe content). Without these, the widget silently fails in production
+  // (the loading overlay shows but translation never happens).
   if (process.env.NODE_ENV === 'production') {
     res.headers.set(
       'Content-Security-Policy',
       [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        // Google Translate loader + inline scripts (the widget calls back
+        // into an inline googleTranslateElementInit()).
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://translate.google.com https://translate.googleusercontent.com",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.google.com https://translate.googleusercontent.com",
         "img-src 'self' data: https: blob:",
         "media-src 'self' https: blob:",
         "font-src 'self' data:",
-        "connect-src 'self' https:",
+        // The widget fetches translation data from these endpoints.
+        "connect-src 'self' https: https://translate.googleapis.com",
+        // Google Translate renders the page in an iframe on this host.
+        "frame-src 'self' https://translate.google.com https://translate.googleusercontent.com",
         "frame-ancestors 'self'",
         "base-uri 'self'",
         "form-action 'self'",
